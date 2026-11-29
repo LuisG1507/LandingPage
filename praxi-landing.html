@@ -433,6 +433,16 @@ section.block { padding: clamp(64px, 9vw, 112px) 0; }
 .reco .ic svg { width: 18px; height: 18px; }
 .reco b { display: block; }
 .reco small { color: var(--ink-2); font-size: .9rem; }
+.nav-social { display: inline-flex; align-items: center; gap: 10px; }
+.nav-links .nav-social a { display: inline-flex; padding: 0; border: 0; }
+.nav-social svg { width: 20px; height: 20px; color: var(--ink-2); }
+.nav-social a:hover svg { color: var(--blue); }
+@media (max-width: 860px) { .nav-links .nav-social { padding: 14px 0; border-bottom: 1px solid var(--line); } }
+.mail-cap { display: grid; gap: 10px; padding: 18px; border-radius: 16px; background: var(--surface-2, #f4f6ff); box-shadow: inset 0 0 0 1px var(--line); }
+.mail-cap label { display: grid; gap: 6px; font-weight: 600; font-size: .95rem; }
+.mail-cap input { padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line); font: inherit; }
+.mail-cap .err { color: #b42318; font-size: .9rem; min-height: 1em; margin: 0; }
+.mail-cap .ok-mail { font-weight: 600; }
 .res-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
 .copied { font-size: .85rem; color: var(--ok); font-weight: 500; }
 @media (max-width: 900px) { .test-grid { grid-template-columns: 1fr; } .test-aside { position: static; } }
@@ -615,6 +625,21 @@ footer { border-top: 1px solid var(--line); padding: 48px 0 40px; font-size: .9r
 .plans-cta p { color: var(--ink-2); font-size: .95rem; margin-right: 6px; }
 @media (max-width: 1040px) { .pick { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 560px) { .pick { grid-template-columns: 1fr; } }
+
+/* Recorrido navegable del prototipo */
+.demo-shell { padding:clamp(20px,4vw,36px); border:1px solid var(--line); border-radius:24px; box-shadow:var(--shadow-soft); background:var(--surface); }
+.demo-shell [hidden] { display:none; }
+.demo-shell h3,.demo-shell h4 { margin:0 0 8px; }
+.demo-shell p { color:var(--ink-2); }
+.demo-actions { display:flex; flex-wrap:wrap; gap:10px; margin:16px 0; }
+.demo-panel { margin-top:16px; padding:clamp(16px,3vw,28px); border-radius:18px; background:var(--bg); }
+.demo-panel button,.demo-panel a { margin-top:6px; }
+.demo-panel label { display:block; margin:10px 0; }
+.demo-panel input[type=number],.demo-panel select { display:block; max-width:100%; padding:8px; border:1px solid #9c9bb0; border-radius:8px; font:inherit; }
+.demo-panel details { margin:8px 0; padding:8px 12px; background:var(--surface); border-radius:10px; }
+.demo-panel summary { cursor:pointer; font-weight:700; }
+.demo-actions [aria-expanded=true] { background:var(--lavender); color:var(--blue); }
+.demo-active { font-weight:700; min-height:1.6em; }
 </style>
 </head>
 <body>
@@ -650,6 +675,7 @@ footer { border-top: 1px solid var(--line); padding: 48px 0 40px; font-size: .9r
     <symbol id="i-ig" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17" cy="7" r="1.2" fill="currentColor"/></symbol>
     <symbol id="i-yt" viewBox="0 0 24 24"><rect x="2.5" y="5.5" width="19" height="13" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path fill="currentColor" d="M10 9.2v5.6l5-2.8z"/></symbol>
     <symbol id="i-tt" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M14 3v11.2a3.7 3.7 0 11-3.7-3.7M14 3c.3 2.4 1.9 4.2 4.5 4.4"/></symbol>
+    <symbol id="i-fb" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M14 8.5h2.5V5H14c-2.2 0-3.5 1.4-3.5 3.6V11H8v3.4h2.5V21H14v-6.6h2.4l.5-3.4H14V9.1c0-.4.2-.6.6-.6z"/></symbol>
     <symbol id="i-blog" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M4 4h16v16H4z"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M8 9h8M8 13h8M8 17h5"/></symbol>
     <symbol id="i-web" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path fill="none" stroke="currentColor" stroke-width="2" d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></symbol>
   </defs>
@@ -663,12 +689,14 @@ footer { border-top: 1px solid var(--line); padding: 48px 0 40px; font-size: .9r
     </a>
     <nav class="nav-links" id="navLinks" aria-label="Secciones">
       <a href="#como-funciona">Cómo funciona</a>
+      <a href="#test">Test Nivel Adulto</a>
       <a href="#praxibot">PraxiBot</a>
       <a href="#planes">Planes</a>
       <a href="webinar.html">Webinar</a>
       <a href="#blog">Blog</a>
       <a href="#equipo">Equipo</a>
-      <a class="btn btn-primary btn-small" href="#descarga">Descargar gratis</a>
+      <span class="nav-social" aria-label="Redes de PRAXI"><a href="https://www.instagram.com/praxi_peru/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg aria-hidden="true"><use href="#i-ig"/></svg></a><a href="https://www.tiktok.com/@praxi_peru" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><svg aria-hidden="true"><use href="#i-tt"/></svg></a><a href="https://www.youtube.com/@praxiperu" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><svg aria-hidden="true"><use href="#i-yt"/></svg></a><a href="https://www.facebook.com/profile.php?id=61597021138133" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><svg aria-hidden="true"><use href="#i-fb"/></svg></a></span>
+      <a class="btn btn-primary btn-small" href="#descarga">Probar Praxi Lite</a>
     </nav>
     <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navLinks" aria-label="Abrir menú"><svg><use href="#i-menu"/></svg></button>
   </div>
@@ -685,7 +713,7 @@ footer { border-top: 1px solid var(--line); padding: 48px 0 40px; font-size: .9r
         <p class="lead">PRAXI te explica contratos, impuestos y trámites con palabras simples, te avisa antes de cada vencimiento y te conecta con jóvenes que ya pasaron por lo mismo.</p>
         <div class="cta-row">
           <a class="btn btn-primary" href="#test">Haz el Test Nivel Adulto <svg><use href="#i-arrow"/></svg></a>
-          <a class="btn btn-ghost" href="#descarga"><svg><use href="#i-phone"/></svg>Descargar Praxi Lite gratis</a>
+          <a class="btn btn-ghost" href="#descarga"><svg><use href="#i-phone"/></svg>Probar Praxi Lite gratis</a>
         </div>
         <div class="micro">
           <span><svg><use href="#i-check"/></svg>8 preguntas, 3 minutos</span>
@@ -893,17 +921,17 @@ footer { border-top: 1px solid var(--line); padding: 48px 0 40px; font-size: .9r
       <div class="sec-head">
         <span class="eyebrow">Incluido en Praxi Lite</span>
         <h2 id="lite-t">Ocho funciones gratis desde el primer día.</h2>
-        <p class="lead">Descarga la app, regístrate y empieza con todo esto sin pagar. Las alertas, el escáner de contratos y la red de pago llegan en Praxi IA, Red y 360.</p>
+        <p class="lead">Descarga la app, regístrate y empieza con todo esto sin pagar. Lite incluye orientación básica entre pares. Praxi IA añade alertas y escáner de contratos. Praxi Red incluye acceso al marketplace de PraxiPartners verificados.</p>
       </div>
       <div class="x-grid4">
         <article class="x-card"><span class="xi"><svg><use href="#i-user"/></svg></span><h3>Registro del usuario joven</h3><p>Crea tu cuenta gratis con tu correo y empieza en un minuto.</p></article>
         <article class="x-card"><span class="xi"><svg><use href="#i-target"/></svg></span><h3>Perfil de necesidades</h3><p>Cuéntanos si te preocupan impuestos, alquiler o bancos y armamos tu ruta.</p></article>
         <article class="x-card"><span class="xi"><svg><use href="#i-check"/></svg></span><h3>Evaluación de trámites pendientes</h3><p>Registra lo que te falta y ve qué hacer primero.</p></article>
-        <article class="x-card"><span class="xi"><svg><use href="#i-calc"/></svg></span><h3>Calculadora de presupuesto e impuestos</h3><p>Calcula cuánto te queda cada mes y cuánto te toca pagar.</p></article>
+        <article class="x-card"><span class="xi"><svg><use href="#i-calc"/></svg></span><h3>Calculadora de presupuestos e impuestos</h3><p>Calcula cuánto te queda cada mes y cuánto te toca pagar.</p></article>
         <article class="x-card"><span class="xi"><svg><use href="#i-doc"/></svg></span><h3>Plantillas de contratos básicos</h3><p>Modelos simples de contrato para no empezar de cero.</p></article>
-        <article class="x-card"><span class="xi"><svg><use href="#i-bot"/></svg></span><h3>PraxiBot, tu chatbot explicativo</h3><p>Resuelve dudas en palabras simples, a cualquier hora.</p></article>
-        <article class="x-card"><span class="xi"><svg><use href="#i-users"/></svg></span><h3>Consultas con tutores</h3><p>Pregúntale a un PraxiPartner que ya pasó por lo mismo.</p></article>
-        <article class="x-card"><span class="xi"><svg><use href="#i-star"/></svg></span><h3>Califica a tu tutor</h3><p>Tu calificación ayuda a que la red sea confiable.</p></article>
+        <article class="x-card"><span class="xi"><svg><use href="#i-bot"/></svg></span><h3>PraxiBot</h3><p>Resuelve dudas en palabras simples, a cualquier hora.</p></article>
+        <article class="x-card"><span class="xi"><svg><use href="#i-users"/></svg></span><h3>Consultas P2P con tutores</h3><p>Pide orientación básica a un par de la comunidad que ya pasó por lo mismo.</p></article>
+        <article class="x-card"><span class="xi"><svg><use href="#i-star"/></svg></span><h3>Calificación de tutores</h3><p>Tu calificación ayuda a que la red sea confiable.</p></article>
       </div>
       <p class="x-lite-note">¿Prefieres probar antes? <a href="#test">Haz el Test Nivel Adulto</a> o <a href="#praxibot">pregúntale a PraxiBot</a>.</p>
     </div>
@@ -1064,8 +1092,15 @@ footer { border-top: 1px solid var(--line); padding: 48px 0 40px; font-size: .9r
             <p style="font-weight:700;margin-bottom:10px">Por dónde empezar</p>
             <div class="recos" id="rRecos"></div>
           </div>
+          <form class="mail-cap" id="rMail" novalidate>
+            <label for="rEmail">Simula recibir tu resultado por correo con una dirección de ejemplo
+              <input id="rEmail" name="email" type="email" autocomplete="email" placeholder="camila@correo.com" required>
+            </label>
+            <p class="err" id="rMailErr" aria-live="polite"></p>
+            <button class="btn btn-primary btn-small" type="submit">Simular envío del resultado <svg><use href="#i-send"/></svg></button>
+          </form>
           <div class="res-actions">
-            <a class="btn btn-primary" href="#lista" id="rCta">Empieza gratis con Praxi Lite <svg><use href="#i-arrow"/></svg></a>
+            <a class="btn btn-primary" href="#descarga" id="rCta">Empieza gratis con Praxi Lite <svg><use href="#i-arrow"/></svg></a>
             <button class="btn btn-ghost btn-small" type="button" id="rCopy"><svg><use href="#i-copy"/></svg>Copiar mi resultado</button>
             <button class="linkish" type="button" id="rRedo"><svg><use href="#i-redo"/></svg>Hacerlo otra vez</button>
             <span class="copied" id="rCopied" aria-live="polite"></span>
@@ -1093,7 +1128,7 @@ footer { border-top: 1px solid var(--line); padding: 48px 0 40px; font-size: .9r
             <li><svg><use href="#i-check"/></svg>PraxiBot con preguntas básicas</li>
             <li><svg><use href="#i-check"/></svg>Guías paso a paso</li>
             <li><svg><use href="#i-check"/></svg>Test Nivel Adulto y logros</li>
-            <li><svg><use href="#i-check"/></svg>Comunidad abierta</li>
+            <li><svg><use href="#i-check"/></svg>Consultas P2P básicas y calificación de tutores</li>
             <li class="inc"><svg><use href="#i-info"/></svg>Incluye anuncios</li>
           </ul>
           <a class="btn btn-primary" href="#lista" data-plan="Praxi Lite">Quiero Praxi Lite</a>
@@ -1108,7 +1143,7 @@ footer { border-top: 1px solid var(--line); padding: 48px 0 40px; font-size: .9r
             <li><svg><use href="#i-check"/></svg>Escáner y traductor de contratos con IA</li>
             <li><svg><use href="#i-check"/></svg>Planificador de trámites y finanzas</li>
           </ul>
-          <a class="btn btn-ghost" href="#lista" data-plan="Praxi IA">Quiero Praxi IA</a>
+          <a class="btn btn-ghost" href="#prototipo" data-preview-plan="Praxi IA">Ver Praxi IA</a>
         </article>
         <article class="plan">
           <h3>Praxi Red</h3>
@@ -1120,7 +1155,7 @@ footer { border-top: 1px solid var(--line); padding: 48px 0 40px; font-size: .9r
             <li><svg><use href="#i-check"/></svg>Calificaciones de cada consulta</li>
             <li><svg><use href="#i-check"/></svg>Comunidad premium</li>
           </ul>
-          <a class="btn btn-ghost" href="#lista" data-plan="Praxi Red">Quiero Praxi Red</a>
+          <a class="btn btn-ghost" href="#prototipo" data-preview-plan="Praxi Red">Ver Praxi Red</a>
         </article>
         <article class="plan">
           <h3>Praxi 360</h3>
@@ -1132,15 +1167,15 @@ footer { border-top: 1px solid var(--line); padding: 48px 0 40px; font-size: .9r
             <li><svg><use href="#i-check"/></svg>Trámites automatizados</li>
             <li><svg><use href="#i-check"/></svg>Integración con servicios de terceros</li>
           </ul>
-          <a class="btn btn-ghost" href="#lista" data-plan="Praxi 360">Quiero Praxi 360</a>
+          <a class="btn btn-ghost" href="#prototipo" data-preview-plan="Praxi 360">Ver Praxi 360</a>
         </article>
       </div>
-      <p class="plans-note">Precios referenciales del prototipo, en dólares americanos. Puedes cambiar de plan o cancelar cuando quieras.</p>
+      <p class="plans-note">Precios mensuales referenciales, en dólares estadounidenses. Explora una prueba simulada de 14 días para cada plan de pago.</p>
       <div class="pick" aria-label="¿Cuál plan me conviene?">
         <a href="#lista" data-plan="Praxi Lite"><small>Recién empiezo</small><b>Quiero probar sin pagar</b><em>Praxi Lite →</em></a>
-        <a href="#lista" data-plan="Praxi IA"><small>Se me pasan los plazos</small><b>Quiero entender lo que firmo y no olvidar vencimientos</b><em>Praxi IA →</em></a>
-        <a href="#lista" data-plan="Praxi Red"><small>Tengo dudas reales</small><b>Quiero hablar con alguien que ya lo vivió</b><em>Praxi Red →</em></a>
-        <a href="#lista" data-plan="Praxi 360"><small>Quiero todo resuelto</small><b>Quiero mi vida adulta en piloto automático</b><em>Praxi 360 →</em></a>
+        <a href="#prototipo" data-preview-plan="Praxi IA"><small>Se me pasan los plazos</small><b>Quiero entender lo que firmo y no olvidar vencimientos</b><em>Praxi IA →</em></a>
+        <a href="#prototipo" data-preview-plan="Praxi Red"><small>Tengo dudas reales</small><b>Quiero hablar con alguien que ya lo vivió</b><em>Praxi Red →</em></a>
+        <a href="#prototipo" data-preview-plan="Praxi 360"><small>Quiero todo resuelto</small><b>Quiero mi vida adulta en piloto automático</b><em>Praxi 360 →</em></a>
       </div>
       <div class="cmp-head" id="comparar-planes">
         <h3>Compara los planes</h3>
@@ -1156,12 +1191,12 @@ footer { border-top: 1px solid var(--line); padding: 48px 0 40px; font-size: .9r
             <th scope="col"><span class="pn">Red</span><span class="pp">US$ 7.99 al mes</span></th>
             <th scope="col"><span class="pn">360</span><span class="pp">US$ 14.99 al mes</span></th>
           </tr></thead>
-          <tbody><tr class="grp"><th colspan="5">Base</th></tr><tr><th scope="row">PraxiBot con preguntas básicas</th><td class="hl y"><svg role="img" aria-label="Incluido"><use href="#i-check"/></svg></td><td class="y"><svg role="img" aria-label="Incluido"><use href="#i-check"/></svg></td><td class="y"><svg role="img" aria-label="Incluido"><use href="#i-check"/></svg></td><td class="y"><svg role="img" aria-label="Incluido"><use href="#i-check"/></svg></td></tr><tr><th scope="row">Guías paso a paso</th><td class="hl y"><svg role="img" aria-label="Incluido"><use href="#i-check"/></svg></td><td class="y"><svg role="img" aria-label="Incluido"><use href="#i-check"/></svg></td><td class="y"><svg role="img" aria-label="Incluido"><use href="#i-check"/></svg></td><td class="y"><svg role="img" aria-label="Incluido"><use href="#i-check"/></svg></td></tr><tr><th scope="row">Test Nivel Adulto y logros</th><td class="hl y"><svg role="img" aria-label="Incluido"><use href="#i-check"/></svg></td><td class="y"><svg role="img" aria-label="Incluido"><use href="#i-check"/></svg></td><td class="y"><svg role="img" aria-label="Incluido"><use href="#i-check"/></svg></td><td class="y"><svg role="img" aria-label="Incluido"><use href="#i-check"/></svg></td></tr><tr><th scope="row">Comunidad abierta</th><td class="hl y"><svg role="img" aria-label="Incluido"><use href="#i-check"/></svg></td><td class="y"><svg role="img" aria-label="Incluido"><use href="#i-check"/></svg></td><td class="y"><svg role="img" aria-label="Incluido"><use href="#i-check"/></svg></td><td class="y"><svg role="img" aria-label="Incluido"><use href="#i-check"/></svg></td></tr><tr class="grp"><th colspan="5">Para que nada se te pase</th></tr><tr><th scope="row">Alertas tributarias y de vencimientos</th><td class="hl n" aria-label="No incluido">—</td><td class="y"><svg role="img" aria-label="Incluido"><use href="#i-check"/></svg></td><td class="y"><svg role="img" aria-label="Incluido"><use href="#i-check"/></svg></td><td class="y"><svg role="img" aria-label="Incluido"><use href="#i-check"/></svg></td></tr><tr><th scope="row">Escáner y traductor de contratos con IA</th><td class="hl n" aria-label="No incluido">—</td><td class="y"><svg role="img" aria-label="Incluido"><use href="#i-check"/></svg></td><td class="y"><svg role="img" aria-label="Incluido"><use href="#i-check"/></svg></td><td class="y"><svg role="img" aria-label="Incluido"><use href="#i-check"/></svg></td></tr><tr><th scope="row">Planificador de trámites y finanzas</th><td class="hl n" aria-label="No incluido">—</td><td class="y"><svg role="img" aria-label="Incluido"><use href="#i-check"/></svg></td><td class="y"><svg role="img" aria-label="Incluido"><use href="#i-check"/></svg></td><td class="y"><svg role="img" aria-label="Incluido"><use href="#i-check"/></svg></td></tr><tr class="grp"><th colspan="5">Para hablar con alguien que ya lo vivió</th></tr><tr><th scope="row">Consultas con PraxiPartners verificados</th><td class="hl n" aria-label="No incluido">—</td><td class="n" aria-label="No incluido">—</td><td class="y"><svg role="img" aria-label="Incluido"><use href="#i-check"/></svg></td><td class="y"><svg role="img" aria-label="Incluido"><use href="#i-check"/></svg></td></tr><tr><th scope="row">Calificaciones de cada consulta</th><td class="hl n" aria-label="No incluido">—</td><td class="n" aria-label="No incluido">—</td><td class="y"><svg role="img" aria-label="Incluido"><use href="#i-check"/></svg></td><td class="y"><svg role="img" aria-label="Incluido"><use href="#i-check"/></svg></td></tr><tr><th scope="row">Comunidad premium</th><td class="hl n" aria-label="No incluido">—</td><td class="n" aria-label="No incluido">—</td><td class="y"><svg role="img" aria-label="Incluido"><use href="#i-check"/></svg></td><td class="y"><svg role="img" aria-label="Incluido"><use href="#i-check"/></svg></td></tr><tr class="grp"><th colspan="5">Para ir en piloto automático</th></tr><tr><th scope="row">Sin publicidad</th><td class="hl n" aria-label="No incluido">—</td><td class="n" aria-label="No incluido">—</td><td class="n" aria-label="No incluido">—</td><td class="y"><svg role="img" aria-label="Incluido"><use href="#i-check"/></svg></td></tr><tr><th scope="row">Trámites automatizados</th><td class="hl n" aria-label="No incluido">—</td><td class="n" aria-label="No incluido">—</td><td class="n" aria-label="No incluido">—</td><td class="y"><svg role="img" aria-label="Incluido"><use href="#i-check"/></svg></td></tr><tr><th scope="row">Integración con servicios de terceros</th><td class="hl n" aria-label="No incluido">—</td><td class="n" aria-label="No incluido">—</td><td class="n" aria-label="No incluido">—</td><td class="y"><svg role="img" aria-label="Incluido"><use href="#i-check"/></svg></td></tr></tbody>
+          <tbody><tr class="grp"><th colspan="5">Base</th></tr><tr><th scope="row">PraxiBot con preguntas básicas</th><td class="hl y"><svg role="img" aria-label="Incluido"><use href="#i-check"/></svg></td><td class="y"><svg role="img" aria-label="Incluido"><use href="#i-check"/></svg></td><td class="y"><svg role="img" aria-label="Incluido"><use href="#i-check"/></svg></td><td class="y"><svg role="img" aria-label="Incluido"><use href="#i-check"/></svg></td></tr><tr><th scope="row">Guías paso a paso</th><td class="hl y"><svg role="img" aria-label="Incluido"><use href="#i-check"/></svg></td><td class="y"><svg role="img" aria-label="Incluido"><use href="#i-check"/></svg></td><td class="y"><svg role="img" aria-label="Incluido"><use href="#i-check"/></svg></td><td class="y"><svg role="img" aria-label="Incluido"><use href="#i-check"/></svg></td></tr><tr><th scope="row">Test Nivel Adulto y logros</th><td class="hl y"><svg role="img" aria-label="Incluido"><use href="#i-check"/></svg></td><td class="y"><svg role="img" aria-label="Incluido"><use href="#i-check"/></svg></td><td class="y"><svg role="img" aria-label="Incluido"><use href="#i-check"/></svg></td><td class="y"><svg role="img" aria-label="Incluido"><use href="#i-check"/></svg></td></tr><tr><th scope="row">Comunidad abierta</th><td class="hl y"><svg role="img" aria-label="Incluido"><use href="#i-check"/></svg></td><td class="y"><svg role="img" aria-label="Incluido"><use href="#i-check"/></svg></td><td class="y"><svg role="img" aria-label="Incluido"><use href="#i-check"/></svg></td><td class="y"><svg role="img" aria-label="Incluido"><use href="#i-check"/></svg></td></tr><tr><th scope="row">Consultas P2P con tutores (orientación básica)</th><td class="hl y"><svg role="img" aria-label="Incluido"><use href="#i-check"/></svg></td><td class="y"><svg role="img" aria-label="Incluido"><use href="#i-check"/></svg></td><td class="y"><svg role="img" aria-label="Incluido"><use href="#i-check"/></svg></td><td class="y"><svg role="img" aria-label="Incluido"><use href="#i-check"/></svg></td></tr><tr><th scope="row">Calificación de tutores de la comunidad</th><td class="hl y"><svg role="img" aria-label="Incluido"><use href="#i-check"/></svg></td><td class="y"><svg role="img" aria-label="Incluido"><use href="#i-check"/></svg></td><td class="y"><svg role="img" aria-label="Incluido"><use href="#i-check"/></svg></td><td class="y"><svg role="img" aria-label="Incluido"><use href="#i-check"/></svg></td></tr><tr class="grp"><th colspan="5">Para que nada se te pase</th></tr><tr><th scope="row">Alertas tributarias y de vencimientos</th><td class="hl n" aria-label="No incluido">—</td><td class="y"><svg role="img" aria-label="Incluido"><use href="#i-check"/></svg></td><td class="y"><svg role="img" aria-label="Incluido"><use href="#i-check"/></svg></td><td class="y"><svg role="img" aria-label="Incluido"><use href="#i-check"/></svg></td></tr><tr><th scope="row">Escáner y traductor de contratos con IA</th><td class="hl n" aria-label="No incluido">—</td><td class="y"><svg role="img" aria-label="Incluido"><use href="#i-check"/></svg></td><td class="y"><svg role="img" aria-label="Incluido"><use href="#i-check"/></svg></td><td class="y"><svg role="img" aria-label="Incluido"><use href="#i-check"/></svg></td></tr><tr><th scope="row">Planificador de trámites y finanzas</th><td class="hl n" aria-label="No incluido">—</td><td class="y"><svg role="img" aria-label="Incluido"><use href="#i-check"/></svg></td><td class="y"><svg role="img" aria-label="Incluido"><use href="#i-check"/></svg></td><td class="y"><svg role="img" aria-label="Incluido"><use href="#i-check"/></svg></td></tr><tr class="grp"><th colspan="5">Para hablar con alguien que ya lo vivió</th></tr><tr><th scope="row">Consultas con PraxiPartners verificados</th><td class="hl n" aria-label="No incluido">—</td><td class="n" aria-label="No incluido">—</td><td class="y"><svg role="img" aria-label="Incluido"><use href="#i-check"/></svg></td><td class="y"><svg role="img" aria-label="Incluido"><use href="#i-check"/></svg></td></tr><tr><th scope="row">Calificaciones de cada consulta</th><td class="hl n" aria-label="No incluido">—</td><td class="n" aria-label="No incluido">—</td><td class="y"><svg role="img" aria-label="Incluido"><use href="#i-check"/></svg></td><td class="y"><svg role="img" aria-label="Incluido"><use href="#i-check"/></svg></td></tr><tr><th scope="row">Comunidad premium</th><td class="hl n" aria-label="No incluido">—</td><td class="n" aria-label="No incluido">—</td><td class="y"><svg role="img" aria-label="Incluido"><use href="#i-check"/></svg></td><td class="y"><svg role="img" aria-label="Incluido"><use href="#i-check"/></svg></td></tr><tr class="grp"><th colspan="5">Para ir en piloto automático</th></tr><tr><th scope="row">Sin publicidad</th><td class="hl n" aria-label="No incluido">—</td><td class="n" aria-label="No incluido">—</td><td class="n" aria-label="No incluido">—</td><td class="y"><svg role="img" aria-label="Incluido"><use href="#i-check"/></svg></td></tr><tr><th scope="row">Trámites automatizados</th><td class="hl n" aria-label="No incluido">—</td><td class="n" aria-label="No incluido">—</td><td class="n" aria-label="No incluido">—</td><td class="y"><svg role="img" aria-label="Incluido"><use href="#i-check"/></svg></td></tr><tr><th scope="row">Integración con servicios de terceros</th><td class="hl n" aria-label="No incluido">—</td><td class="n" aria-label="No incluido">—</td><td class="n" aria-label="No incluido">—</td><td class="y"><svg role="img" aria-label="Incluido"><use href="#i-check"/></svg></td></tr></tbody>
           <tfoot><tr><td></td>
             <td class="hl"><a class="btn btn-primary" href="#lista" data-plan="Praxi Lite">Elegir Lite</a></td>
-            <td><a class="btn btn-ghost" href="#lista" data-plan="Praxi IA">Elegir IA</a></td>
-            <td><a class="btn btn-ghost" href="#lista" data-plan="Praxi Red">Elegir Red</a></td>
-            <td><a class="btn btn-ghost" href="#lista" data-plan="Praxi 360">Elegir 360</a></td>
+            <td><a class="btn btn-ghost" href="#prototipo" data-preview-plan="Praxi IA">Ver IA</a></td>
+            <td><a class="btn btn-ghost" href="#prototipo" data-preview-plan="Praxi Red">Ver Red</a></td>
+            <td><a class="btn btn-ghost" href="#prototipo" data-preview-plan="Praxi 360">Ver 360</a></td>
           </tr></tfoot>
         </table>
       </div>
@@ -1180,24 +1215,138 @@ footer { border-top: 1px solid var(--line); padding: 48px 0 40px; font-size: .9r
       <div class="x-dl">
         <div style="position:relative;z-index:1">
           <span class="eyebrow" style="color:#fff;opacity:.9">Praxi Lite · gratis</span>
-          <h2 id="dl-t">Descarga la app gratis y empieza tu primer trámite.</h2>
+          <h2 id="dl-t">Simula la descarga y abre Praxi Lite.</h2>
           <p class="lead">Praxi Lite no cuesta nada, solo incluye anuncios. Te registras con tu correo y PraxiBot te acompaña desde el primer paso.</p>
           <div class="stores">
-            <a class="store" href="#lista" aria-label="Google Play, próximamente"><svg><use href="#i-play"/></svg><span><small>Próximamente en</small><b>Google Play</b></span></a>
-            <a class="store" href="#lista" aria-label="App Store, próximamente"><svg><use href="#i-apple"/></svg><span><small>Próximamente en</small><b>App Store</b></span></a>
+            <a class="store" href="#prototipo" data-demo-store="Google Play" aria-label="Simular descarga en Google Play"><svg><use href="#i-play"/></svg><span><small>Simular descarga en</small><b>Google Play</b></span></a>
+            <a class="store" href="#prototipo" data-demo-store="App Store" aria-label="Simular descarga en App Store"><svg><use href="#i-apple"/></svg><span><small>Simular descarga en</small><b>App Store</b></span></a>
           </div>
           <ol class="x-steps">
             <li><span class="n">1</span>Elige tu tienda de aplicaciones</li>
             <li><span class="n">2</span>Descarga Praxi Lite</li>
             <li><span class="n">3</span>Regístrate con tu correo y cuéntale a PraxiBot qué trámite tienes</li>
           </ol>
-          <p class="x-proto">PRAXI es un prototipo académico: mientras llega a las tiendas, deja tu correo en la <a href="#lista" style="color:#fff;font-weight:700">lista de espera</a>.</p>
+          <p class="x-proto">Las tiendas se muestran como parte de la demo. También puedes explorar la <a href="#lista" style="color:#fff;font-weight:700">lista de espera</a>.</p>
         </div>
         <div class="x-qr">
           <img src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27210%27%20height%3D%27210%27%20class%3D%27segno%27%3E%3Cg%20transform%3D%27scale%286%29%27%3E%3Cpath%20fill%3D%27%23fff%27%20d%3D%27M0%200h35v35h-35z%27%2F%3E%3Cpath%20class%3D%27qrline%27%20stroke%3D%27%23161946%27%20d%3D%27M1%201.5h7m2%200h1m2%200h1m3%200h1m1%200h3m1%200h3m1%200h7m-33%201h1m5%200h1m2%200h2m4%200h1m1%200h1m3%200h1m4%200h1m5%200h1m-33%201h1m1%200h3m1%200h1m1%200h1m2%200h1m2%200h3m3%200h4m2%200h1m1%200h3m1%200h1m-33%201h1m1%200h3m1%200h1m1%200h1m1%200h3m4%200h2m5%200h1m1%200h1m1%200h3m1%200h1m-33%201h1m1%200h3m1%200h1m1%200h1m1%200h1m1%200h1m1%200h8m1%200h1m2%200h1m1%200h3m1%200h1m-33%201h1m5%200h1m1%200h1m9%200h1m2%200h1m2%200h1m1%200h1m5%200h1m-33%201h7m1%200h1m1%200h1m1%200h1m1%200h1m1%200h1m1%200h1m1%200h1m1%200h1m1%200h1m1%200h7m-25%201h1m2%200h2m1%200h1m1%200h1m1%200h5m1%200h1m-25%201h1m1%200h5m3%200h2m1%200h2m2%200h1m1%200h2m2%200h2m1%200h5m-31%201h3m1%200h2m1%200h1m1%200h1m2%200h2m1%200h3m1%200h2m1%200h2m2%200h2m1%200h2m1%200h1m-32%201h1m1%200h2m1%200h1m1%200h1m4%200h5m2%200h3m2%200h1m2%200h1m1%200h2m-32%201h2m3%200h1m1%200h3m1%200h3m2%200h1m1%200h1m2%200h5m2%200h4m-29%201h1m1%200h3m2%200h1m3%200h1m2%200h1m1%200h1m2%200h1m4%200h3m2%200h1m-33%201h2m1%200h1m1%200h1m2%200h1m1%200h1m2%200h1m1%200h1m2%200h4m1%200h1m2%200h1m2%200h1m1%200h2m-31%201h1m2%200h2m4%200h1m1%200h3m4%200h3m2%200h2m1%200h1m2%200h1m-31%201h1m1%200h1m1%200h1m1%200h1m1%200h1m3%200h1m1%200h1m5%200h2m1%200h3m2%200h2m-29%201h1m2%200h2m2%200h1m1%200h2m2%200h1m1%200h1m1%200h1m5%200h1m1%200h2m3%200h1m-33%201h3m1%200h2m1%200h1m1%200h2m1%200h1m1%200h1m2%200h4m1%200h2m2%200h2m1%200h2m1%200h1m-32%201h2m1%200h3m1%200h1m1%200h1m2%200h4m1%200h1m1%200h3m2%200h4m1%200h2m-32%201h3m1%200h1m2%200h6m3%200h1m1%200h4m2%200h7m-27%201h1m1%200h1m2%200h2m3%200h1m2%200h1m4%200h4m1%200h3m1%200h1m-32%201h1m1%200h1m1%200h2m1%200h2m3%200h4m3%200h3m1%200h1m1%200h2m2%200h2m1%200h1m-33%201h1m5%200h2m4%200h2m1%200h1m1%200h2m2%200h1m2%200h3m2%200h1m1%200h1m-32%201h1m1%200h1m5%200h5m2%200h2m1%200h1m1%200h2m1%200h2m2%200h1m1%200h2m1%200h1m-33%201h1m4%200h2m1%200h1m1%200h4m3%200h2m5%200h7m1%200h1m-25%201h1m3%200h1m3%200h1m1%200h5m1%200h1m3%200h1m1%200h1m1%200h1m-33%201h7m2%200h3m3%200h2m4%200h1m1%200h2m1%200h1m1%200h1m1%200h2m-32%201h1m5%200h1m1%200h3m2%200h1m1%200h1m2%200h7m3%200h3m1%200h1m-33%201h1m1%200h3m1%200h1m1%200h1m1%200h1m1%200h1m4%200h1m1%200h1m2%200h1m1%200h6m1%200h2m-33%201h1m1%200h3m1%200h1m1%200h1m1%200h1m1%200h1m3%200h6m1%200h3m2%200h1m1%200h3m-33%201h1m1%200h3m1%200h1m1%200h1m1%200h1m2%200h5m4%200h6m2%200h1m-31%201h1m5%200h1m3%200h2m3%200h2m1%200h6m4%200h3m-31%201h7m1%200h3m1%200h2m3%200h1m1%200h1m3%200h2m2%200h1m3%200h1%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E" alt="Código QR que abre la página de PRAXI">
           <b>Escanea el QR</b>
           <small>y abre PRAXI en tu celular</small>
         </div>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="block" id="prototipo" aria-labelledby="proto-t">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Prototipo académico</span>
+        <h2 id="proto-t">Prueba Praxi Lite en tu navegador.</h2>
+      </div>
+      <div class="demo-shell">
+        <div id="demoStore">
+          <h3 id="demoStoreTitle" tabindex="-1">Praxi Lite · Descarga simulada</h3>
+          <p>Explora el recorrido de la app con datos de ejemplo.</p>
+          <button class="btn btn-primary" id="demoInstall" type="button">Simular descarga</button>
+          <button class="btn btn-primary" id="demoOpen" type="button" hidden>Abrir Praxi Lite</button>
+        </div>
+        <div id="demoApp" hidden>
+          <h3 id="demoAppTitle" tabindex="-1">Inicio de Praxi Lite</h3>
+          <div class="demo-actions" aria-label="Funciones de Praxi Lite">
+            <button class="btn btn-ghost btn-small" type="button" data-demo-view="registro" aria-controls="demo-registro" aria-expanded="false">Registro del usuario joven</button>
+            <button class="btn btn-ghost btn-small" type="button" data-demo-view="perfil" aria-controls="demo-perfil" aria-expanded="false">Perfil de necesidades</button>
+            <button class="btn btn-ghost btn-small" type="button" data-demo-view="tramites" aria-controls="demo-tramites" aria-expanded="false">Evaluación de trámites pendientes</button>
+            <button class="btn btn-ghost btn-small" type="button" data-demo-view="calculadora" aria-controls="demo-calculadora" aria-expanded="false">Calculadora de presupuestos e impuestos</button>
+            <button class="btn btn-ghost btn-small" type="button" data-demo-view="plantillas" aria-controls="demo-plantillas" aria-expanded="false">Plantillas de contratos básicos</button>
+            <button class="btn btn-ghost btn-small" type="button" data-demo-view="bot" aria-controls="demo-bot" aria-expanded="false">PraxiBot</button>
+            <button class="btn btn-ghost btn-small" type="button" data-demo-view="tutores" aria-controls="demo-tutores" aria-expanded="false">Consultas P2P con tutores</button>
+            <button class="btn btn-ghost btn-small" type="button" data-demo-view="calificar" aria-controls="demo-calificar" aria-expanded="false">Calificación de tutores</button>
+          </div>
+          <div id="demo-registro" class="demo-panel" hidden>
+            <h4>Registro del usuario joven</h4>
+            <p>Crea la cuenta de muestra de José Roberto para recorrer su primer trámite.</p>
+            <button class="btn btn-primary btn-small" id="demoRegister" type="button">Crear cuenta de ejemplo</button>
+            <p id="demoRegisterStatus" class="demo-active" role="status"></p>
+          </div>
+          <div id="demo-perfil" class="demo-panel" hidden>
+            <h4>Perfil de necesidades</h4>
+            <label>¿Qué quieres resolver primero?
+              <select id="demoNeed"><option>Alquiler</option><option>Impuestos</option><option>Bancos</option></select>
+            </label>
+            <button class="btn btn-primary btn-small" id="demoSaveNeed" type="button">Guardar mi perfil de ejemplo</button>
+            <p id="demoNeedStatus" class="demo-active" role="status"></p>
+          </div>
+          <div id="demo-tramites" class="demo-panel" hidden>
+            <h4>Evaluación de trámites pendientes</h4>
+            <p>Marca las tareas de este ejemplo conforme las completes.</p>
+            <label><input type="checkbox" data-demo-task> Preparar los documentos para el alquiler</label>
+            <label><input type="checkbox" data-demo-task> Revisar el monto y la garantía</label>
+            <label><input type="checkbox" data-demo-task> Revisar las condiciones de salida</label>
+            <p id="demoTaskStatus" class="demo-active" role="status">0 de 3 tareas completadas</p>
+          </div>
+          <div id="demo-calculadora" class="demo-panel" hidden>
+            <h4>Calculadora de presupuestos e impuestos</h4>
+            <p>Prueba con un presupuesto mensual de ejemplo. La reserva tributaria es un importe referencial ingresado por ti.</p>
+            <form id="demoBudget">
+              <label>Ingresos (S/)<input name="income" type="number" min="0" step=".01" value="1500" required></label>
+              <label>Gastos (S/)<input name="expenses" type="number" min="0" step=".01" value="1050" required></label>
+              <label>Reserva estimada para impuestos (S/)<input name="reserve" type="number" min="0" step=".01" value="0" required></label>
+              <button class="btn btn-primary btn-small" type="submit">Calcular saldo de ejemplo</button>
+            </form>
+            <p id="demoBudgetStatus" class="demo-active" role="status"></p>
+          </div>
+          <div id="demo-plantillas" class="demo-panel" hidden>
+            <h4>Plantillas de contratos básicos</h4>
+            <details><summary>Ver estructura de un contrato de alquiler</summary><ul><li>Identificación de las partes y del inmueble.</li><li>Monto, fecha de pago y condiciones de la garantía.</li><li>Duración, renovación y condiciones de salida.</li></ul></details>
+          </div>
+          <div id="demo-bot" class="demo-panel" hidden>
+            <h4>PraxiBot</h4>
+            <p>Pregunta de ejemplo: «¿Qué reviso antes de firmar mi primer alquiler?»</p>
+            <button class="btn btn-primary btn-small" id="demoAsk" type="button">Consultar a PraxiBot</button>
+            <p id="demoAnswer" class="demo-active" role="status"></p>
+            <a href="#praxibot">Probar más preguntas en PraxiBot</a>
+          </div>
+          <div id="demo-tutores" class="demo-panel" hidden>
+            <h4>Consultas P2P con tutores</h4>
+            <p>Consulta básica de ejemplo con un par de la comunidad sobre los documentos que le pidieron para su primer alquiler.</p>
+            <button class="btn btn-primary btn-small" id="demoConsult" type="button">Simular consulta</button>
+            <p id="demoConsultStatus" class="demo-active" role="status"></p>
+          </div>
+          <div id="demo-calificar" class="demo-panel" hidden>
+            <h4>Calificación de tutores</h4>
+            <label>¿Qué tan útil fue la orientación de ejemplo?
+              <select id="demoRating"><option value="5">5 de 5</option><option value="4">4 de 5</option><option value="3">3 de 5</option><option value="2">2 de 5</option><option value="1">1 de 5</option></select>
+            </label>
+            <button class="btn btn-primary btn-small" id="demoRate" type="button">Guardar calificación de ejemplo</button>
+            <p id="demoRatingStatus" class="demo-active" role="status"></p>
+          </div>
+          <div class="demo-actions">
+            <a class="btn btn-primary btn-small" href="#planes">Comparar planes de pago</a>
+            <a class="btn btn-ghost btn-small" href="#programas">Ver programas y postventa</a>
+          </div>
+        </div>
+        <div class="demo-panel" id="demoPremium" hidden>
+          <h3 id="demoPremiumTitle" tabindex="-1"></h3>
+          <p id="demoPremiumCopy"></p>
+          <button class="btn btn-primary btn-small" id="demoTrial" type="button">Simular prueba de 14 días</button>
+          <p id="demoTrialStatus" class="demo-active" role="status"></p>
+          <a href="#programas">Continuar a programas y postventa</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="programas" aria-labelledby="programas-t" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head"><h2 id="programas-t">Programas y postventa</h2></div>
+      <div class="demo-panel">
+        <details><summary>Postventa</summary><p>Consulta la ayuda por tema: trámites, contratos o planes. El equipo propone enviar una encuesta breve después de resolver cada caso.</p></details>
+        <details><summary>Retención</summary><p>El resumen semanal reúne el progreso, las guías nuevas y las tareas próximas.</p></details>
+        <details><summary>Recompensas</summary><p>Las misiones y los logros suman puntos e insignias de ejemplo dentro de la comunidad.</p></details>
+        <details><summary>Referidos</summary><p>Comparte un código de ejemplo. La propuesta asigna 100 puntos a quien invita y 50 a quien activa su cuenta.</p></details>
+        <details><summary>Embajadores</summary><p>Quienes comparten una experiencia de vida adulta pueden postular a las actividades de la comunidad.</p></details>
+        <details><summary>Comunidad digital</summary><p>Los jóvenes comparten guías y experiencias para ayudar a quienes recién empiezan un trámite.</p></details>
       </div>
     </div>
   </section>
@@ -1239,20 +1388,18 @@ footer { border-top: 1px solid var(--line); padding: 48px 0 40px; font-size: .9r
       </div>
       <div class="x-blog">
         <a class="x-post big" href="https://praxiblog4.wordpress.com/2026/10/25/estres-por-tramites-por-que-te-agota-la-primera-vez-y-como-bajarlo/" target="_blank" rel="noopener noreferrer">
-          <span class="x-tag" style="background:rgba(31,91,240,.12);color:var(--blue)">Nuevo · 25 oct 2026</span>
+          <span class="x-tag" style="background:rgba(31,91,240,.12);color:var(--blue)">25 oct 2026</span>
           <h3>Estrés por trámites: por qué te agota la primera vez y cómo bajarlo</h3>
           <p>Por qué un trámite que parece simple te deja agotado la primera vez, y qué hacer para llegar con calma.</p>
           <span class="more">Leer en el blog <svg><use href="#i-arrow"/></svg></span>
         </a>
         <div class="x-post">
-          <span class="x-tag" style="background:rgba(142,108,245,.14);color:var(--violet)">Próximamente</span>
-          <h3>Más guías en camino</h3>
+          <h3>Más artículos de la campaña</h3>
           <ul class="x-soon">
-            <li><svg><use href="#i-receipt"/></svg>Tu primer recibo por honorarios, paso a paso</li>
-            <li><svg><use href="#i-doc"/></svg>Qué revisar antes de firmar un alquiler</li>
-            <li><svg><use href="#i-coins"/></svg>AFP u ONP: cómo decidir</li>
+            <li><a href="https://praxi145.blogspot.com/2026/10/por-que-nadie-nos-enseno-gestionar.html" target="_blank" rel="noopener noreferrer">¿Por qué nadie nos enseñó a gestionar trámites y dinero al cumplir 18 años?</a></li>
+            <li><a href="https://praxi-proyect-77.blogspot.com/2026/10/anos-en-el-colegio-y-la-universidad.html" target="_blank" rel="noopener noreferrer">Ansiedad de adulto joven: cómo afrontar tu primer trámite</a></li>
           </ul>
-          <a class="more" href="https://praxiblog4.wordpress.com/" target="_blank" rel="noopener noreferrer">Ir al blog <svg><use href="#i-arrow"/></svg></a>
+          <a class="more" href="https://praxiblog4.wordpress.com/" target="_blank" rel="noopener noreferrer">Ir al blog de PRAXI <svg><use href="#i-arrow"/></svg></a>
         </div>
       </div>
     </div>
@@ -1272,7 +1419,6 @@ footer { border-top: 1px solid var(--line); padding: 48px 0 40px; font-size: .9r
       <div class="x-team">
         <div class="x-member"><div class="av">LA</div><b>Luis Alarcón Alvarado</b><small>Grupo 5</small></div>
         <div class="x-member"><div class="av">RC</div><b>Robert Chávez Galindo</b><small>Grupo 5</small></div>
-        <div class="x-member"><div class="av">AL</div><b>Aarón Laura Salvador</b><small>Grupo 5</small></div>
         <div class="x-member"><div class="av">LJ</div><b>Leonel Jiménez Solís</b><small>Grupo 5</small></div>
         <div class="x-member"><div class="av">DV</div><b>Dante Vergara Aguilar</b><small>Grupo 5</small></div>
       </div>
@@ -1297,7 +1443,7 @@ footer { border-top: 1px solid var(--line); padding: 48px 0 40px; font-size: .9r
         </details>
         <details>
           <summary>¿Cuánto cuesta usar PRAXI?</summary>
-          <p>Praxi Lite es gratis. Si quieres alertas, el traductor de contratos o consultas con PraxiPartners, los planes empiezan en USD 2.99 al mes.</p>
+          <p>Praxi Lite es gratis con anuncios e incluye orientación básica entre pares y calificación del tutor. Praxi IA añade alertas y el traductor de contratos por US$ 2.99 al mes. Las consultas con PraxiPartners verificados empiezan en Praxi Red, a US$ 7.99 al mes.</p>
         </details>
         <details>
           <summary>¿Qué pasa con mis documentos?</summary>
@@ -1321,12 +1467,12 @@ footer { border-top: 1px solid var(--line); padding: 48px 0 40px; font-size: .9r
       <div class="final-card">
         <div style="position:relative">
           <h2 id="final-t">Tu primer trámite no tiene por qué darte miedo.</h2>
-          <p class="lead">18 de los 22 jóvenes que encuestamos dijo que usaría PRAXI. Únete a la lista de espera y sé de los primeros en probarlo.</p>
+          <p class="lead">18 de los 22 jóvenes encuestados dijeron que usarían PRAXI. Puedes probar el Test Nivel Adulto y el recorrido de la app.</p>
           <a class="btn btn-white" href="#test">Antes, haz el Test Nivel Adulto <svg><use href="#i-arrow"/></svg></a>
-          <div class="social-row" aria-label="Redes de PRAXI"><a href="https://praxiblog4.wordpress.com/" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#i-blog"/></svg>Blog de PRAXI</a><a href="https://www.instagram.com/gazelle.55949083" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#i-ig"/></svg>Instagram</a><a href="https://www.youtube.com/@praxi_peru" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#i-yt"/></svg>YouTube</a><a href="https://www.tiktok.com/@praxi_peru" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#i-tt"/></svg>TikTok</a></div>
+          <div class="social-row" aria-label="Redes de PRAXI"><a href="https://praxiblog4.wordpress.com/" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#i-blog"/></svg>Blog de PRAXI</a><a href="https://www.instagram.com/praxi_peru/" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#i-ig"/></svg>Instagram</a><a href="https://www.facebook.com/profile.php?id=61597021138133" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#i-fb"/></svg>Facebook</a><a href="https://www.youtube.com/@praxiperu" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#i-yt"/></svg>YouTube</a><a href="https://www.tiktok.com/@praxi_peru" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#i-tt"/></svg>TikTok</a></div>
         </div>
         <form class="wait" id="waitForm" novalidate>
-          <h3>Lista de espera</h3>
+          <h3>Simulación de lista de espera</h3><small>Usa datos de ejemplo. Esta demo no guarda información.</small>
           <label for="wName">Tu nombre
             <input id="wName" name="name" type="text" autocomplete="given-name" placeholder="Camila" required>
           </label>
@@ -1342,7 +1488,7 @@ footer { border-top: 1px solid var(--line); padding: 48px 0 40px; font-size: .9r
             </select>
           </label>
           <p class="err" id="wErr" aria-live="polite"></p>
-          <button class="btn" type="submit">Unirme a la lista <svg><use href="#i-arrow"/></svg></button>
+          <button class="btn" type="submit">Simular inscripción <svg><use href="#i-arrow"/></svg></button>
         </form>
       </div>
     </div>
@@ -1367,6 +1513,7 @@ footer { border-top: 1px solid var(--line); padding: 48px 0 40px; font-size: .9r
           <a href="webinar.html">Webinar</a>
           <a href="#blog">Blog</a>
           <a href="#equipo">Equipo</a>
+          <a href="#programas">Programas y postventa</a>
           <a href="#preguntas">Preguntas frecuentes</a>
         </nav>
       </div>
@@ -1375,8 +1522,9 @@ footer { border-top: 1px solid var(--line); padding: 48px 0 40px; font-size: .9r
         <ul class="links-list">
           <li><a href="https://luisg1507.github.io/LandingPage/praxi-landing.html" target="_blank" rel="noopener noreferrer"><span class="ic"><svg aria-hidden="true"><use href="#i-web"/></svg></span><span><b>Esta página</b><small>luisg1507.github.io/LandingPage</small></span></a></li>
           <li><a href="https://praxiblog4.wordpress.com/" target="_blank" rel="noopener noreferrer"><span class="ic"><svg aria-hidden="true"><use href="#i-blog"/></svg></span><span><b>Blog de PRAXI</b><small>praxiblog4.wordpress.com</small></span></a></li>
-          <li><a href="https://www.instagram.com/gazelle.55949083" target="_blank" rel="noopener noreferrer"><span class="ic"><svg aria-hidden="true"><use href="#i-ig"/></svg></span><span><b>Instagram</b><small>gazelle.55949083</small></span></a></li>
-          <li><a href="https://www.youtube.com/@praxi_peru" target="_blank" rel="noopener noreferrer"><span class="ic"><svg aria-hidden="true"><use href="#i-yt"/></svg></span><span><b>YouTube</b><small>@praxi_peru</small></span></a></li>
+          <li><a href="https://www.instagram.com/praxi_peru/" target="_blank" rel="noopener noreferrer"><span class="ic"><svg aria-hidden="true"><use href="#i-ig"/></svg></span><span><b>Instagram</b><small>@praxi_peru</small></span></a></li>
+          <li><a href="https://www.facebook.com/profile.php?id=61597021138133" target="_blank" rel="noopener noreferrer"><span class="ic"><svg aria-hidden="true"><use href="#i-fb"/></svg></span><span><b>Facebook</b><small>Praxi Peru</small></span></a></li>
+          <li><a href="https://www.youtube.com/@praxiperu" target="_blank" rel="noopener noreferrer"><span class="ic"><svg aria-hidden="true"><use href="#i-yt"/></svg></span><span><b>YouTube</b><small>@praxiperu</small></span></a></li>
           <li><a href="https://www.tiktok.com/@praxi_peru" target="_blank" rel="noopener noreferrer"><span class="ic"><svg aria-hidden="true"><use href="#i-tt"/></svg></span><span><b>TikTok</b><small>@praxi_peru</small></span></a></li>
         </ul>
       </div>
@@ -1656,12 +1804,108 @@ footer { border-top: 1px solid var(--line); padding: 48px 0 40px; font-size: .9r
     try { await navigator.clipboard.writeText(txt); $("#rCopied").textContent = "Copiado. Pégalo donde quieras."; }
     catch (e) { $("#rCopied").textContent = "Tu navegador no dejó copiar. Selecciona el texto: " + txt; }
   });
-  $("#rCta").addEventListener("click", function () { $("#wPlan").value = "Praxi Lite"; });
   renderQ();
+
+
+  /* Descarga simulada, funciones del PMV y vista de los planes. */
+  var demoStore = $("#demoStore"), demoApp = $("#demoApp"), demoPremium = $("#demoPremium");
+  var selectedPreview;
+  function showDemoStore(store) {
+    demoApp.hidden = true;
+    demoPremium.hidden = true;
+    demoStore.hidden = false;
+    $("#demoStoreTitle").textContent = "Praxi Lite · Descarga simulada" + (store ? " en " + store : "");
+    $("#demoStoreTitle").focus({preventScroll:true});
+  }
+  $$("[data-demo-store]").forEach(function (link) {
+    link.addEventListener("click", function () { showDemoStore(link.dataset.demoStore); });
+  });
+  var initialStore = new URLSearchParams(location.search).get("tienda");
+  if (initialStore === "google" || initialStore === "apple") {
+    showDemoStore(initialStore === "google" ? "Google Play" : "App Store");
+  }
+  $("#demoInstall").addEventListener("click", function () {
+    this.hidden = true;
+    $("#demoOpen").hidden = false;
+    $("#demoOpen").focus();
+  });
+  $("#demoOpen").addEventListener("click", function () {
+    demoStore.hidden = true;
+    demoApp.hidden = false;
+    $("#demoAppTitle").focus();
+  });
+  var demoButtons = $$("[data-demo-view]");
+  demoButtons.forEach(function (button) {
+    button.addEventListener("click", function () {
+      demoButtons.forEach(function (candidate) {
+        var active = candidate === button;
+        candidate.setAttribute("aria-expanded", String(active));
+        $("#demo-" + candidate.dataset.demoView).hidden = !active;
+      });
+    });
+  });
+  $("#demoRegister").addEventListener("click", function () {
+    $("#demoRegisterStatus").textContent = "Cuenta de ejemplo creada para José Roberto.";
+  });
+  $("#demoSaveNeed").addEventListener("click", function () {
+    $("#demoNeedStatus").textContent = "Prioridad de José Roberto: " + $("#demoNeed").value + ".";
+  });
+  var demoTasks = $$("[data-demo-task]");
+  demoTasks.forEach(function (task) {
+    task.addEventListener("change", function () {
+      var done = demoTasks.filter(function (item) { return item.checked; }).length;
+      $("#demoTaskStatus").textContent = done + " de " + demoTasks.length + " tareas completadas";
+    });
+  });
+  $("#demoBudget").addEventListener("submit", function (event) {
+    event.preventDefault();
+    var fields = this.elements;
+    var balance = fields.income.valueAsNumber - fields.expenses.valueAsNumber - fields.reserve.valueAsNumber;
+    $("#demoBudgetStatus").textContent = "Saldo de ejemplo: " + new Intl.NumberFormat("es-PE", {style:"currency",currency:"PEN"}).format(balance);
+  });
+  $("#demoAsk").addEventListener("click", function () {
+    $("#demoAnswer").textContent = "Revisa cuánto y cuándo pagarás, qué cubre la garantía y qué pasa si necesitas terminar el contrato antes.";
+  });
+  $("#demoConsult").addEventListener("click", function () {
+    $("#demoConsultStatus").textContent = "Respuesta del tutor de ejemplo: prepara un documento de identidad y pregunta qué comprobantes de ingresos requiere el arrendador.";
+  });
+  $("#demoRate").addEventListener("click", function () {
+    $("#demoRatingStatus").textContent = "Calificación de ejemplo registrada: " + $("#demoRating").value + " de 5.";
+  });
+  var premiumPreviews = {
+    "Praxi IA": "US$ 2.99 al mes. Ejemplo: el escáner destaca la cláusula de salida anticipada de un contrato de alquiler.",
+    "Praxi Red": "US$ 7.99 al mes. Ejemplo: el marketplace conecta a José Roberto con una PraxiPartner verificada para revisar su caso.",
+    "Praxi 360": "US$ 14.99 al mes. Ejemplo: una ruta reúne los pasos, los recibos y el calendario para renovar el alquiler."
+  };
+  $$("[data-preview-plan]").forEach(function (link) {
+    link.addEventListener("click", function () {
+      selectedPreview = link.dataset.previewPlan;
+      demoStore.hidden = true;
+      demoApp.hidden = true;
+      demoPremium.hidden = false;
+      $("#demoPremiumTitle").textContent = selectedPreview;
+      $("#demoPremiumCopy").textContent = premiumPreviews[selectedPreview];
+      $("#demoTrialStatus").textContent = "";
+      $("#demoPremiumTitle").focus({preventScroll:true});
+    });
+  });
+  $("#demoTrial").addEventListener("click", function () {
+    $("#demoTrialStatus").textContent = "Prueba simulada de " + selectedPreview + ": 14 días, sin cobro.";
+  });
 
   /* Botones de planes: preseleccionan el plan en la lista de espera */
   $$("[data-plan]").forEach(function (a) {
     a.addEventListener("click", function () { $("#wPlan").value = a.getAttribute("data-plan"); setTimeout(function () { $("#wName").focus({ preventScroll: true }); }, 500); });
+  });
+
+  /* Test: captura de correo tras el resultado (lead magnet) */
+  var rMail = $("#rMail");
+  if (rMail) rMail.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var em = $("#rEmail").value.trim(), er = $("#rMailErr");
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)) { er.textContent = "Revisa tu correo: debe verse como nombre@correo.com."; $("#rEmail").focus(); return; }
+    er.textContent = "";
+    rMail.innerHTML = '<p class="ok-mail" role="status">Simulación completada para ' + esc(em) + '. <small>La demo no guarda datos ni envía emails.</small></p>';
   });
 
   /* Lista de espera */

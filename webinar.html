@@ -584,6 +584,9 @@ footer { border-top: 1px solid var(--line); padding: 48px 0 40px; font-size: .9r
   .x-mvv { grid-template-columns: 1fr; }
   .x-team { grid-template-columns: repeat(2, 1fr); }
 }
+.webinar-hero { display:grid; grid-template-columns:1.1fr .9fr; gap:clamp(28px,5vw,64px); align-items:start; }
+.webinar-topics { grid-template-columns:repeat(3,1fr); }
+@media (max-width:720px) { .webinar-hero,.webinar-topics { grid-template-columns:1fr; } }
 </style>
 </head>
 <body>
@@ -634,10 +637,13 @@ footer { border-top: 1px solid var(--line); padding: 48px 0 40px; font-size: .9r
   <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navLinks" aria-label="Abrir menú"><svg><use href="#i-menu"/></svg></button>
 </div></header>
 <main id="inicio">
-  <style>#webForm h3,#webForm label{color:var(--ink)} #webForm input{border:1.5px solid var(--line);background:#fff;color:var(--ink);border-radius:14px;padding:14px 16px;font:inherit;width:100%;margin-top:6px} #webForm label{display:grid;font-weight:700;font-size:.92rem} #webForm .err{color:#C9433D;min-height:1.2em;margin:0}</style>
-  <section class="hero" style="padding-bottom:40px"><div class="wrap" style="display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(28px,5vw,64px);align-items:start">
+  <style>#webForm h3,#webForm label{color:var(--ink)} #webForm input{border:1.5px solid var(--line);background:#fff;color:var(--ink);border-radius:14px;padding:14px 16px;font:inherit;width:100%;margin-top:6px} #webForm label{display:grid;font-weight:700;font-size:.92rem} #webForm .err{color:#C9433D;min-height:1.2em;margin:0}.webinar-hero { display:grid; grid-template-columns:1.1fr .9fr; gap:clamp(28px,5vw,64px); align-items:start; }
+.webinar-topics { grid-template-columns:repeat(3,1fr); }
+@media (max-width:720px) { .webinar-hero,.webinar-topics { grid-template-columns:1fr; } }
+</style>
+  <section class="hero" style="padding-bottom:40px"><div class="wrap webinar-hero">
     <div class="hero-copy">
-      <span class="chip-pill"><b>En vivo</b> Webinar gratuito</span>
+      <span class="chip-pill"><b>Prototipo</b> Webinar gratuito</span>
       <h1>RUC, alquiler e impuestos <span class="line2 grad-text">sin enredos.</span></h1>
       <p class="lead">Una clase en vivo con un PraxiPartner verificado para resolver tus primeros trámites, con ejemplos reales y sin jerga.</p>
       <ul class="ticks" style="margin:18px 0 0;display:grid;gap:10px;list-style:none;padding:0">
@@ -648,17 +654,17 @@ footer { border-top: 1px solid var(--line); padding: 48px 0 40px; font-size: .9r
       <div class="micro" style="margin-top:22px"><span><svg><use href="#i-video"/></svg>Clase en vivo, con preguntas</span><span><svg><use href="#i-check"/></svg>Gratis</span><span><svg><use href="#i-info"/></svg>Fecha por confirmar</span></div>
     </div>
     <form class="wait" id="webForm" novalidate style="background:var(--surface);color:var(--ink);box-shadow:var(--shadow);border-radius:28px;padding:30px;display:grid;gap:14px">
-      <h3>Reserva tu lugar</h3>
+      <h3>Simula reservar tu lugar</h3>
       <label for="wbName">Tu nombre<input id="wbName" type="text" autocomplete="given-name" placeholder="Camila" required></label>
       <label for="wbEmail">Tu correo<input id="wbEmail" type="email" autocomplete="email" placeholder="camila@correo.com" required></label>
       <p class="err" id="wbErr" aria-live="polite"></p>
-      <button class="btn btn-primary" type="submit">Reservar mi lugar gratis <svg><use href="#i-arrow"/></svg></button>
-      <small style="color:var(--ink-2)">Recibirás el enlace por correo. Incluye de regalo el Test Nivel Adulto y acceso a Praxi Lite.</small>
+      <button class="btn btn-primary" type="submit">Simular registro gratuito <svg><use href="#i-arrow"/></svg></button>
+      <small style="color:var(--ink-2)">Usa datos de ejemplo. Puedes seguir al Test Nivel Adulto y al prototipo de Praxi Lite.</small>
     </form>
   </div></section>
   <section class="block" style="padding-top:20px"><div class="wrap">
     <div class="sec-head"><span class="eyebrow">Qué vas a aprender</span><h2>Tres temas, una hora, cero enredos.</h2></div>
-    <div class="x-grid4" style="grid-template-columns:repeat(3,1fr)">
+    <div class="x-grid4 webinar-topics">
       <article class="x-card"><span class="xi"><svg><use href="#i-receipt"/></svg></span><h3>RUC y recibos por honorarios</h3><p>Cuándo lo necesitas, cómo sacarlo y cómo emitir tu primer recibo.</p></article>
       <article class="x-card"><span class="xi"><svg><use href="#i-doc"/></svg></span><h3>Alquiler sin sorpresas</h3><p>Garantía, penalidades y plazos: lo que se revisa antes de firmar.</p></article>
       <article class="x-card"><span class="xi"><svg><use href="#i-coins"/></svg></span><h3>Impuestos y multas</h3><p>Qué te toca declarar y cómo evitar multas de la SUNAT.</p></article>
@@ -671,8 +677,8 @@ footer { border-top: 1px solid var(--line); padding: 48px 0 40px; font-size: .9r
         <h2>Lleva lo aprendido a tu primer trámite.</h2>
         <p class="lead">Descarga Praxi Lite gratis y deja que PraxiBot te explique qué hacer paso a paso. Cuando necesites más, sube a Praxi IA, Red o 360.</p>
         <div class="stores">
-          <a class="store" href="praxi-landing.html#lista"><svg><use href="#i-play"/></svg><span><small>Próximamente en</small><b>Google Play</b></span></a>
-          <a class="store" href="praxi-landing.html#lista"><svg><use href="#i-apple"/></svg><span><small>Próximamente en</small><b>App Store</b></span></a>
+          <a class="store" href="praxi-landing.html?tienda=google#prototipo"><svg><use href="#i-play"/></svg><span><small>Simular descarga en</small><b>Google Play</b></span></a>
+          <a class="store" href="praxi-landing.html?tienda=apple#prototipo"><svg><use href="#i-apple"/></svg><span><small>Simular descarga en</small><b>App Store</b></span></a>
         </div>
       </div>
       <div class="x-qr"><img src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27210%27%20height%3D%27210%27%20class%3D%27segno%27%3E%3Cg%20transform%3D%27scale%286%29%27%3E%3Cpath%20fill%3D%27%23fff%27%20d%3D%27M0%200h35v35h-35z%27%2F%3E%3Cpath%20class%3D%27qrline%27%20stroke%3D%27%23161946%27%20d%3D%27M1%201.5h7m2%200h1m2%200h1m3%200h1m1%200h3m1%200h3m1%200h7m-33%201h1m5%200h1m2%200h2m4%200h1m1%200h1m3%200h1m4%200h1m5%200h1m-33%201h1m1%200h3m1%200h1m1%200h1m2%200h1m2%200h3m3%200h4m2%200h1m1%200h3m1%200h1m-33%201h1m1%200h3m1%200h1m1%200h1m1%200h3m4%200h2m5%200h1m1%200h1m1%200h3m1%200h1m-33%201h1m1%200h3m1%200h1m1%200h1m1%200h1m1%200h1m1%200h8m1%200h1m2%200h1m1%200h3m1%200h1m-33%201h1m5%200h1m1%200h1m9%200h1m2%200h1m2%200h1m1%200h1m5%200h1m-33%201h7m1%200h1m1%200h1m1%200h1m1%200h1m1%200h1m1%200h1m1%200h1m1%200h1m1%200h1m1%200h7m-25%201h1m2%200h2m1%200h1m1%200h1m1%200h5m1%200h1m-25%201h1m1%200h5m3%200h2m1%200h2m2%200h1m1%200h2m2%200h2m1%200h5m-31%201h3m1%200h2m1%200h1m1%200h1m2%200h2m1%200h3m1%200h2m1%200h2m2%200h2m1%200h2m1%200h1m-32%201h1m1%200h2m1%200h1m1%200h1m4%200h5m2%200h3m2%200h1m2%200h1m1%200h2m-32%201h2m3%200h1m1%200h3m1%200h3m2%200h1m1%200h1m2%200h5m2%200h4m-29%201h1m1%200h3m2%200h1m3%200h1m2%200h1m1%200h1m2%200h1m4%200h3m2%200h1m-33%201h2m1%200h1m1%200h1m2%200h1m1%200h1m2%200h1m1%200h1m2%200h4m1%200h1m2%200h1m2%200h1m1%200h2m-31%201h1m2%200h2m4%200h1m1%200h3m4%200h3m2%200h2m1%200h1m2%200h1m-31%201h1m1%200h1m1%200h1m1%200h1m1%200h1m3%200h1m1%200h1m5%200h2m1%200h3m2%200h2m-29%201h1m2%200h2m2%200h1m1%200h2m2%200h1m1%200h1m1%200h1m5%200h1m1%200h2m3%200h1m-33%201h3m1%200h2m1%200h1m1%200h2m1%200h1m1%200h1m2%200h4m1%200h2m2%200h2m1%200h2m1%200h1m-32%201h2m1%200h3m1%200h1m1%200h1m2%200h4m1%200h1m1%200h3m2%200h4m1%200h2m-32%201h3m1%200h1m2%200h6m3%200h1m1%200h4m2%200h7m-27%201h1m1%200h1m2%200h2m3%200h1m2%200h1m4%200h4m1%200h3m1%200h1m-32%201h1m1%200h1m1%200h2m1%200h2m3%200h4m3%200h3m1%200h1m1%200h2m2%200h2m1%200h1m-33%201h1m5%200h2m4%200h2m1%200h1m1%200h2m2%200h1m2%200h3m2%200h1m1%200h1m-32%201h1m1%200h1m5%200h5m2%200h2m1%200h1m1%200h2m1%200h2m2%200h1m1%200h2m1%200h1m-33%201h1m4%200h2m1%200h1m1%200h4m3%200h2m5%200h7m1%200h1m-25%201h1m3%200h1m3%200h1m1%200h5m1%200h1m3%200h1m1%200h1m1%200h1m-33%201h7m2%200h3m3%200h2m4%200h1m1%200h2m1%200h1m1%200h1m1%200h2m-32%201h1m5%200h1m1%200h3m2%200h1m1%200h1m2%200h7m3%200h3m1%200h1m-33%201h1m1%200h3m1%200h1m1%200h1m1%200h1m1%200h1m4%200h1m1%200h1m2%200h1m1%200h6m1%200h2m-33%201h1m1%200h3m1%200h1m1%200h1m1%200h1m1%200h1m3%200h6m1%200h3m2%200h1m1%200h3m-33%201h1m1%200h3m1%200h1m1%200h1m1%200h1m2%200h5m4%200h6m2%200h1m-31%201h1m5%200h1m3%200h2m3%200h2m1%200h6m4%200h3m-31%201h7m1%200h3m1%200h2m3%200h1m1%200h1m3%200h2m2%200h1m3%200h1%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E" alt="Código QR que abre la página de PRAXI"><b>Escanea el QR</b><small>y abre PRAXI en tu celular</small></div>
@@ -690,7 +696,7 @@ footer { border-top: 1px solid var(--line); padding: 48px 0 40px; font-size: .9r
     if(!nm){er.textContent="Escribe tu nombre para continuar.";return;}
     if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)){er.textContent="Revisa tu correo: debe verse como nombre@correo.com.";return;}
     var f=e.currentTarget;
-    f.innerHTML='<div class="ok-msg" role="status"><b>¡Listo, '+nm.replace(/[<>&"]/g,"")+'!</b><span>Tu lugar quedó reservado.</span><small>PRAXI es un prototipo académico y esta versión no guarda correos ni envía el enlace.</small></div>';
+    f.innerHTML='<div class="ok-msg" role="status"><b>¡Listo, '+nm.replace(/[<>&"]/g,"")+'!</b><span>Registro simulado correctamente.</span><small>La demo no guarda los datos ni envía correos.</small><a href="praxi-landing.html#test">Hacer el Test Nivel Adulto</a></div>';
   });
 })();
 </script>
