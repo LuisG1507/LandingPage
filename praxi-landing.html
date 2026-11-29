@@ -145,6 +145,9 @@ p { margin: 0; }
 .hero-copy { display: flex; flex-direction: column; gap: 24px; }
 .hero h1 .line2 { display: block; }
 .cta-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.presentation-video { scroll-margin-top: 5rem; }
+.presentation-video .wrap { max-width: 960px; }
+.presentation-video video { display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: 18px; background: var(--ink); }
 .micro { font-size: .9rem; color: var(--ink-2); display: flex; flex-wrap: wrap; gap: 6px 16px; }
 .micro span { display: inline-flex; align-items: center; gap: 6px; }
 .micro svg { width: 16px; height: 16px; color: var(--ok); }
@@ -714,6 +717,7 @@ footer { border-top: 1px solid var(--line); padding: 48px 0 40px; font-size: .9r
         <div class="cta-row">
           <a class="btn btn-primary" href="#test">Haz el Test Nivel Adulto <svg><use href="#i-arrow"/></svg></a>
           <a class="btn btn-ghost" href="#descarga"><svg><use href="#i-phone"/></svg>Probar Praxi Lite gratis</a>
+          <a class="btn btn-ghost" href="#video-presentacion"><svg aria-hidden="true"><use href="#i-video"/></svg>Ver video de presentación</a>
         </div>
         <div class="micro">
           <span><svg><use href="#i-check"/></svg>8 preguntas, 3 minutos</span>
@@ -765,6 +769,19 @@ footer { border-top: 1px solid var(--line); padding: 48px 0 40px; font-size: .9r
           <small>Te falta: impuestos y fondo de emergencia</small>
         </div>
       </div>
+    </div>
+  </section>
+
+  <section class="block presentation-video" id="video-presentacion" aria-labelledby="video-presentacion-titulo" tabindex="-1">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="video-presentacion-titulo">Video de presentación</h2>
+        <p>34 segundos con texto en pantalla.</p>
+      </div>
+      <video controls playsinline preload="metadata" aria-labelledby="video-presentacion-titulo">
+        <source src="praxi-video-presentacion.mp4" type="video/mp4">
+        <a href="praxi-video-presentacion.mp4">Abrir video de presentación</a>
+      </video>
     </div>
   </section>
 
