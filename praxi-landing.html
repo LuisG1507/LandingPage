@@ -143,6 +143,8 @@ p { margin: 0; }
 .hero::after { content: ""; position: absolute; inset: auto auto -30% -15%; width: 640px; height: 640px; background: radial-gradient(closest-side, color-mix(in srgb, var(--cyan) 16%, transparent), transparent 70%); pointer-events: none; }
 .hero-grid { position: relative; z-index: 1; display: grid; grid-template-columns: 1.05fr .95fr; gap: clamp(32px, 5vw, 64px); align-items: center; }
 .hero-copy { display: flex; flex-direction: column; gap: 24px; }
+.hero-persona { display: grid; gap: 4px; padding: 12px 16px; border-inline-start: 3px solid var(--blue); border-radius: 0 12px 12px 0; background: var(--surface); color: var(--ink-2); font-size: .95rem; }
+.hero-persona strong { color: var(--ink); }
 .hero h1 .line2 { display: block; }
 .cta-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
 .presentation-video { scroll-margin-top: 5rem; }
@@ -714,6 +716,7 @@ footer { border-top: 1px solid var(--line); padding: 48px 0 40px; font-size: .9r
         <span class="chip-pill"><b>Nuevo</b> Test Nivel Adulto gratis</span>
         <h1>Nadie nace sabiendo <span class="line2 grad-text">ser adulto.</span></h1>
         <p class="lead">PRAXI te explica contratos, impuestos y trámites con palabras simples, te avisa antes de cada vencimiento y te conecta con jóvenes que ya pasaron por lo mismo.</p>
+        <p class="hero-persona"><strong>Conoce a José Roberto</strong><span>Está empezando a independizarse y, antes de firmar su primer contrato de alquiler, quiere entender la garantía y las penalidades.</span></p>
         <div class="cta-row">
           <a class="btn btn-primary" href="#test">Haz el Test Nivel Adulto <svg><use href="#i-arrow"/></svg></a>
           <a class="btn btn-ghost" href="#descarga"><svg><use href="#i-phone"/></svg>Probar Praxi Lite gratis</a>
@@ -730,7 +733,7 @@ footer { border-top: 1px solid var(--line); padding: 48px 0 40px; font-size: .9r
         <div class="paper">
           <h4>Contrato de arrendamiento</h4>
           <div class="ptitle">Departamento · Jesús María</div>
-          <div class="field">Arrendatario <i>Camila R.</i></div>
+          <div class="field">Arrendatario <i>José Roberto</i></div>
           <div class="field">Renta mensual <i>S/ 1,200</i></div>
           <div class="field">Garantía <i>2 meses</i></div>
           <p class="clause">Cláusula 9. En caso de <mark>resolución anticipada</mark> por parte del arrendatario, este abonará una <mark>penalidad equivalente a dos (2) rentas</mark> mensuales…</p>
