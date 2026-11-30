@@ -143,8 +143,10 @@ p { margin: 0; }
 .hero::after { content: ""; position: absolute; inset: auto auto -30% -15%; width: 640px; height: 640px; background: radial-gradient(closest-side, color-mix(in srgb, var(--cyan) 16%, transparent), transparent 70%); pointer-events: none; }
 .hero-grid { position: relative; z-index: 1; display: grid; grid-template-columns: 1.05fr .95fr; gap: clamp(32px, 5vw, 64px); align-items: center; }
 .hero-copy { display: flex; flex-direction: column; gap: 24px; }
-.hero-persona { display: grid; gap: 4px; padding: 12px 16px; border-inline-start: 3px solid var(--blue); border-radius: 0 12px 12px 0; background: var(--surface); color: var(--ink-2); font-size: .95rem; }
-.hero-persona strong { color: var(--ink); }
+.hero-persona { display: grid; grid-template-columns: clamp(80px, 10vw, 108px) minmax(0, 1fr); align-items: center; gap: clamp(12px, 2vw, 20px); padding: 10px 14px 10px 10px; border: 1px solid var(--line); border-radius: 18px; background: var(--surface); color: var(--ink-2); font-size: .95rem; scroll-margin-top: 5.5rem; }
+.hero-persona img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; object-position: 50% 25%; background: #f7f8fc; border-radius: 12px; }
+.hero-persona h2 { font: 800 clamp(1.125rem, 2vw, 1.35rem)/1.2 var(--font-display); color: var(--ink); letter-spacing: normal; }
+.hero-persona .persona-meta { margin: 3px 0 6px; font-size: .82rem; }
 .hero h1 .line2 { display: block; }
 .cta-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
 .presentation-video { scroll-margin-top: 5rem; }
@@ -716,7 +718,14 @@ footer { border-top: 1px solid var(--line); padding: 48px 0 40px; font-size: .9r
         <span class="chip-pill"><b>Nuevo</b> Test Nivel Adulto gratis</span>
         <h1>Nadie nace sabiendo <span class="line2 grad-text">ser adulto.</span></h1>
         <p class="lead">PRAXI te explica contratos, impuestos y trámites con palabras simples, te avisa antes de cada vencimiento y te conecta con jóvenes que ya pasaron por lo mismo.</p>
-        <p class="hero-persona"><strong>Conoce a José Roberto</strong><span>Está empezando a independizarse y, antes de firmar su primer contrato de alquiler, quiere entender la garantía y las penalidades.</span></p>
+        <aside class="hero-persona" id="jose-roberto" aria-labelledby="jose-roberto-nombre">
+          <img src="jose-roberto.png" width="550" height="458" alt="Retrato de José Roberto">
+          <div>
+            <h2 id="jose-roberto-nombre">Conoce a José Roberto</h2>
+            <p class="persona-meta">Perfil de ejemplo · 20 años · Lima</p>
+            <p>Está por firmar su primer alquiler y quiere entender la garantía y las penalidades.</p>
+          </div>
+        </aside>
         <div class="cta-row">
           <a class="btn btn-primary" href="#test">Haz el Test Nivel Adulto <svg><use href="#i-arrow"/></svg></a>
           <a class="btn btn-ghost" href="#descarga"><svg><use href="#i-phone"/></svg>Probar Praxi Lite gratis</a>
